@@ -407,6 +407,56 @@
       font-size: 0.9rem;
     }
 
+    /* Social & Contact Section */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .social-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      background: var(--surface-2);
+    }
+
+    .social-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    .social-card strong {
+      font-size: 1.15rem;
+    }
+
+    .social-card span.handle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .social-cta {
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
     /* Cart Drawer */
     .drawer-backdrop {
       position: fixed;
@@ -533,7 +583,7 @@
       <div class="nav-links">
         <a href="#menu">Menu</a>
         <a href="#keunggulan">Kenapa Kami</a>
-        <a href="#kontak">Kontak</a>
+        <a href="#kontak">Kontak &amp; IG</a>
         <button class="cart-btn" onclick="toggleCart()">
           Keranjang (<span id="cart-count">0</span>)
         </button>
@@ -548,7 +598,7 @@
       <p>Dibuat dari olahan ayam dan udang pilihan tanpa banyak tepung, dikukus hangat setiap pesanan masuk. Cocok buat teman ngemil atau stok frozen di rumah.</p>
       <div class="hero-actions">
         <a href="#menu" class="btn-primary">Lihat Daftar Menu</a>
-        <a href="#keunggulan" class="btn-secondary">Cara Pesan</a>
+        <a href="#kontak" class="btn-secondary">Hubungi Kami</a>
       </div>
     </div>
     <div class="hero-card">
@@ -558,7 +608,7 @@
           <strong>Paket Platter Mix (16 Pcs)</strong>
           <span>Ayam, Udang, Nori + Chili Oil</span>
         </div>
-        <div class="price-pill">Rp 48.000</div>
+        <div class="price-pill">Rp 45.000</div>
       </div>
     </div>
   </header>
@@ -603,8 +653,31 @@
     </div>
   </section>
 
-  <footer id="kontak">
-    <p><strong>Dapur Dimsum</strong> &mdash; Buka Setiap Hari 10.00 &ndash; 21.00 WIB</p>
+  <section id="kontak">
+    <div class="section-header">
+      <div>
+        <h2>Pesan &amp; Ikuti Kami</h2>
+        <p>Order cepat lewat WhatsApp atau intip update menu di Instagram.</p>
+      </div>
+    </div>
+    <div class="social-grid">
+      <a class="social-card" href="https://wa.me/6281372536999?text=Halo%20Dapur%20Dimsum%2C%20saya%20mau%20pesan%20dimsum!" target="_blank" rel="noopener noreferrer">
+        <span class="social-tag">WhatsApp Order</span>
+        <strong>Chat &amp; Pesan Langsung</strong>
+        <span class="handle">+62 813-7253-6999 (081372536999)</span>
+        <span class="social-cta">Buka WhatsApp &rarr;</span>
+      </a>
+      <a class="social-card" href="https://instagram.com/dapurdimsumyum" target="_blank" rel="noopener noreferrer">
+        <span class="social-tag">Instagram</span>
+        <strong>@dapurdimsumyum</strong>
+        <span class="handle">Update menu baru, promo &amp; foto dimsum hangat</span>
+        <span class="social-cta">Kunjungi Instagram &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Dapur Dimsum</strong> &mdash; WA: 081372536999 &bull; IG: @dapurdimsumyum</p>
     <p style="margin-top: 0.4rem;">Proyek Website Manajemen Proyek Teknologi Informasi &bull; Hosted on GitHub Pages</p>
   </footer>
 
@@ -628,12 +701,14 @@
   </aside>
 
   <script>
+    const WA_NUMBER = "6281372536999";
+
     const menus = [
       {
         id: 1,
         name: "Dimsum Ayam Original (4 Pcs)",
         cat: "kukus",
-        price: 15000,
+        price: 14000,
         desc: "Dimsum ayam klasik dengan topping wortel parut, lembut dan juicy.",
         img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=700&q=80"
       },
@@ -641,7 +716,7 @@
         id: 2,
         name: "Dimsum Udang Rambutan (4 Pcs)",
         cat: "kukus",
-        price: 18000,
+        price: 17000,
         desc: "Isian daging ayam dan udang utuh yang manis segar di setiap gigitan.",
         img: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=700&q=80"
       },
@@ -649,7 +724,7 @@
         id: 3,
         name: "Dimsum Mentai Torch (6 Pcs)",
         cat: "mentai",
-        price: 28000,
+        price: 26000,
         desc: "Disiram saus mentai creamy gurih lalu di-torch hingga wangi smoky.",
         img: "https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=700&q=80"
       },
@@ -657,7 +732,7 @@
         id: 4,
         name: "Dimsum Nori Roll (4 Pcs)",
         cat: "kukus",
-        price: 17000,
+        price: 16000,
         desc: "Balutan rumput laut panggang dengan isian ayam cincang berbumbu.",
         img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80"
       },
@@ -665,7 +740,7 @@
         id: 5,
         name: "Pangsit Goreng Chili Oil (5 Pcs)",
         cat: "goreng",
-        price: 18000,
+        price: 16000,
         desc: "Kulit pangsit renyah keemasan disajikan dengan siraman chili oil pedas.",
         img: "https://images.unsplash.com/photo-1523905330026-b8bd1f5f320e?auto=format&fit=crop&w=700&q=80"
       },
@@ -673,7 +748,7 @@
         id: 6,
         name: "Mentai Party Box (12 Pcs)",
         cat: "mentai",
-        price: 52000,
+        price: 49000,
         desc: "Porsi rame-rame dengan saus mentai melimpah dan taburan nori.",
         img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"
       }
@@ -773,7 +848,7 @@
       const lines = cart.map(i => `- ${i.name} x${i.qty} (${formatRp(i.price * i.qty)})`).join("%0A");
       const total = formatRp(cart.reduce((sum, i) => sum + i.price * i.qty, 0));
       const text = `Halo Dapur Dimsum, saya mau pesan:%0A${lines}%0A%0ATotal: ${total}`;
-      window.open(`https://wa.me/6281234567890?text=${text}`, "_blank");
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
     }
 
     renderMenus();
